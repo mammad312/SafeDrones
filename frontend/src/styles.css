@@ -1,0 +1,16 @@
+/* Shared styles. Anyone may add classes; don't rename existing ones. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f4f6f4; color: #1d2b22; }
+.nav { display: flex; gap: 16px; align-items: center; padding: 12px 20px; background: #234032; }
+.nav a { color: #e8efe9; text-decoration: none; }
+.nav .brand { font-weight: 700; margin-right: auto; }
+.mock-badge { background: #f0b429; color: #222; font-size: 12px; padding: 2px 8px; border-radius: 4px; }
+main { max-width: 1000px; margin: 0 auto; padding: 20px; }
+.map { height: 400px; border-radius: 8px; }
+.sos-button { background: #d62828; color: white; border: none; border-radius: 50%;
+  width: 160px; height: 160px; font-size: 32px; font-weight: 700; cursor: pointer; }
+.sos-button:disabled { opacity: 0.5; cursor: default; }
+.error { color: #d62828; }
+.todo { border: 2px dashed #f0b429; padding: 12px; border-radius: 8px; background: #fffbea; }
+table { width: 100%; border-collapse: collapse; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #ddd; }
