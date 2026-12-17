@@ -14,3 +14,34 @@ main { max-width: 1000px; margin: 0 auto; padding: 20px; }
 .todo { border: 2px dashed #f0b429; padding: 12px; border-radius: 8px; background: #fffbea; }
 table { width: 100%; border-collapse: collapse; }
 th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #ddd; }
+
+/* ---- Dev 1: map, SOS page, tracking, timeline ---- */
+.muted { color: #6b7a70; }
+.small { font-size: 13px; }
+.link-button { background: none; border: none; color: #2a6fdb; cursor: pointer; padding: 0; font: inherit; text-decoration: underline; }
+.map-pickable { cursor: crosshair; }
+.drone-icon { font-size: 26px; line-height: 36px; text-align: center; filter: drop-shadow(0 1px 2px rgba(0,0,0,.4)); }
+.drone-busy { animation: drone-bob 1s ease-in-out infinite; }
+@keyframes drone-bob { 50% { transform: translateY(-3px); } }
+.user-icon { width: 22px; height: 22px; border-radius: 50%; background: #d62828; border: 3px solid white;
+  box-shadow: 0 0 0 6px rgba(214,40,40,.25); }
+.sos-page { text-align: center; }
+.sos-page .map { text-align: left; }
+.sos-controls { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: 16px 0; }
+.tracking-page .eta { font-size: 18px; }
+.tracking-actions { display: flex; gap: 16px; align-items: center; margin-top: 12px; }
+.timeline { display: flex; list-style: none; padding: 0; margin: 16px 0; gap: 8px; }
+.timeline-step { flex: 1; display: flex; align-items: center; gap: 8px; color: #9aa69e; }
+.timeline-step:not(:last-child)::after { content: ""; flex: 1; height: 3px; background: #d5dcd7; border-radius: 2px; }
+.timeline-step.done:not(:last-child)::after { background: #2d9a4b; }
+.timeline-dot { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: #d5dcd7; color: white; font-weight: 700; font-size: 14px; flex-shrink: 0; }
+.timeline-step.done { color: #2d9a4b; }
+.timeline-step.done .timeline-dot { background: #2d9a4b; }
+.timeline-step.current { color: #1d2b22; font-weight: 700; }
+.timeline-step.current .timeline-dot { background: #f0b429; animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { box-shadow: 0 0 0 6px rgba(240,180,41,.3); } }
+.timeline-label { white-space: nowrap; }
+.status-banner { padding: 12px 16px; border-radius: 8px; background: #eef3ef; margin: 12px 0; }
+.status-good { background: #e3f5e8; color: #1f6b35; font-weight: 600; }
+.status-bad { background: #fde8e8; color: #a12020; }
