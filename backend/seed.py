@@ -3,7 +3,7 @@ from database import Base, SessionLocal, engine
 from models import Drone
 
 DRONES = [
-    # TODO (Dev 3): check coordinates, all from TECHNICAL_PLAN.md section 5
+    # Coordinates from TECHNICAL_PLAN.md section 5
     ("SD-01", 39.9760, 32.7450),  # OSTIM
     ("SD-02", 39.9334, 32.8597),  # Kizilay
     ("SD-03", 39.8900, 32.7000),  # Umitkoy
