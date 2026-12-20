@@ -1,14 +1,4 @@
-// Owner: Dev 4. Jira: US6 FE. Props: value, onChange(newValue)
-const KIT_TYPES = ["General", "Burns", "Allergy", "Bleeding"];
-
-export default function KitSelector({ value, onChange }) {
-  // TODO (Dev 4): nicer UI (cards/icons) — keep the same props
-  return (
-    <label>
-      First-aid kit:{" "}
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
-        {KIT_TYPES.map((k) => <option key={k}>{k}</option>)}
-      </select>
-    </label>
-  );
+const kits = [['General','✚'],['Burns','🔥'],['Allergy','🌿'],['Bleeding','🩹']];
+export default function KitSelector({value,onChange}) {
+  return <fieldset style={{border:0,padding:0}}><legend>First-aid kit</legend><div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(110px,1fr))',gap:8}}>{kits.map(([kit,icon])=><label key={kit} style={{border:value===kit?'2px solid #257344':'1px solid #aaa',background:value===kit?'#e6f4e9':'white',borderRadius:8,padding:12,cursor:'pointer'}}><input type="radio" name="kit_type" value={kit} checked={value===kit} onChange={()=>onChange(kit)}/> <span aria-hidden="true">{icon}</span> {kit}</label>)}</div></fieldset>;
 }
