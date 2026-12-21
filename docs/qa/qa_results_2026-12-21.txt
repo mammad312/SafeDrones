@@ -1,0 +1,119 @@
+SafeDrones Dev 4 QA evidence
+Original full functional run: 21 December 2026
+Baseline main snapshot: 1d0cbfcc75b4f820807665a12af93dffbf9dc0a4
+Configuration: USE_MOCK=false in isolated local test copy only; disposable SQLite database and simulated drones.
+
+Original functional scenario output (10/10):
+Health 200; seeded drones 5
+T1 PASS: Browser POST 201; Burns; nearest SD-01; Assigned; opened /track/1
+T4 PASS: Assigned -> En route -> Delivered; ETA 9s -> 8s; drone moved and released
+T2 PASS: Browser geolocation denial simulated; clicked map; POST 201; persisted coordinates 39.94683, 32.70458
+T3 PASS: HTTP [201, 201, 201, 201, 201, 409]; five different drones; sixth rejected with No available drones
+T5 PASS: Browser confirmed cancellation while En route; PATCH 200; Cancelled; drone available
+T6 PASS: Dashboard opened before new real request; automatically displayed request and busy drone; refreshed to Cancelled
+T7 PASS: POST invalid latitude -> HTTP 400; clear Invalid coordinates message
+T8 PASS: Browser register 201; login 200; authenticated SOS 201; database user_id 1 matches registered user
+T9 PASS: Browser login wrong password -> HTTP 401; visible error
+T10 PASS: GET /requests/9999 HTTP 404; visible Request not found, Back to SOS link
+
+
+Original browser/network error output:
+request failed: https://c.tile.openstreetmap.org/12/2419/1552.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/12/2421/1551.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/12/2422/1552.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/12/2420/1552.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/12/2419/1550.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/12/2422/1550.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/12/2420/1551.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/12/2420/1550.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/12/2421/1552.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/12/2419/1551.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/12/2422/1551.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/12/2421/1550.png net::ERR_ABORTED
+request failed: https://c.tile.openstreetmap.org/13/4841/3102.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/13/4841/3101.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/13/4840/3102.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/13/4842/3101.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/13/4839/3101.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/13/4840/3101.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/13/4842/3102.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/13/4843/3101.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/13/4839/3102.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/13/4843/3102.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/12/2421/1550.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/12/2418/1550.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/12/2418/1551.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/14/9684/6203.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/14/9684/6202.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/14/9680/6202.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/14/9683/6203.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/14/9682/6204.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/14/9680/6204.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/14/9684/6204.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/14/9681/6202.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/14/9682/6203.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/14/9680/6203.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/14/9682/6202.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/14/9681/6203.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/14/9683/6202.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/14/9681/6204.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/14/9683/6204.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/13/4840/3103.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/13/4841/3103.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/13/4838/3102.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/13/4838/3103.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/13/4839/3103.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/13/4842/3103.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/12/2418/1552.png net::ERR_EMPTY_RESPONSE
+Cannot read properties of undefined (reading '_leaflet_pos')
+request failed: https://a.tile.openstreetmap.org/12/2422/1547.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/12/2423/1547.png net::ERR_ABORTED
+request failed: https://c.tile.openstreetmap.org/12/2421/1547.png net::ERR_ABORTED
+request failed: https://c.tile.openstreetmap.org/12/2424/1547.png net::ERR_ABORTED
+request failed: https://b.tile.openstreetmap.org/12/2423/1550.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/12/2424/1550.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/12/2420/1548.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/12/2423/1548.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/12/2424/1549.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/12/2420/1549.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/12/2423/1549.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/12/2421/1549.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/12/2422/1549.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/12/2421/1548.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/12/2422/1548.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/12/2424/1548.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/10/607/386.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/10/606/387.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/10/603/386.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/10/605/388.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/10/604/386.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/10/607/387.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/10/607/388.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/10/603/388.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/10/605/387.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/10/605/386.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/10/604/387.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/10/606/386.png net::ERR_EMPTY_RESPONSE
+request failed: https://b.tile.openstreetmap.org/10/606/388.png net::ERR_EMPTY_RESPONSE
+request failed: https://c.tile.openstreetmap.org/10/604/388.png net::ERR_EMPTY_RESPONSE
+request failed: https://a.tile.openstreetmap.org/10/603/387.png net::ERR_EMPTY_RESPONSE
+
+Subsequent map screenshot retake (same baseline, working tile access; separate test requests):
+sos: 1 loaded map tiles
+SOS HTTP 201; request 1; Assigned; ETA 29
+tracking: 15 loaded map tiles
+Figure 9.2 checked: On the way is the active step
+delivered: 15 loaded map tiles
+dashboard: 8 loaded map tiles
+cancellation: 15 loaded map tiles
+Cancel HTTP 200; cancellation status verified.
+Browser errors:
+
+
+Second screenshot retake (waited for visible tiles to load and map fade-in to finish; replaces initial SOS and dashboard captures):
+sos: 10 loaded map tiles
+dashboard: 12 loaded map tiles
+Browser errors:
+
+
+The retake is not a full rerun of the ten scenarios nor verification of the planned main-branch fixes. A quick regression test of the updated main branch remains pending.
