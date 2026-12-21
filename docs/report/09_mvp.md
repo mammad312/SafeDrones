@@ -22,15 +22,15 @@ The implementation uses React and Leaflet on the frontend, FastAPI and SQLite on
 | US8 – Registration and login | Yes | Registration and login succeeded, and a database user ID was associated with a subsequent SOS; an incorrect password returned 401 (T8–T9). |
 | US9 – Emergency cancellation | Yes | A confirmed cancellation returned 200, changed the request state and released its drone (T5). |
 
-The table describes verified functional behavior in a local real-API test of the supplied main snapshot (commit `1d0cbfc`). The snapshot defaults to mock mode; the API switch was turned off only in an isolated QA copy, not committed to the project. External map tiles were unavailable in the test environment, and a Leaflet navigation error was observed; visual map quality requires follow-up. Team acceptance remains separate from these test results.
+The table describes verified functional behavior in a local real-API test of the supplied main snapshot (commit `1d0cbfc`). The snapshot defaults to mock mode; the API switch was turned off only in an isolated QA copy, not committed to the project. External map tiles were unavailable in the initial full test, and a Leaflet navigation error was observed. In a subsequent screenshot retake using the same isolated real-API configuration, OpenStreetMap tiles loaded successfully. A quick regression test of the team-approved main branch is still pending the real-API configuration and map lifecycle fix. Team acceptance remains separate from these test results.
 
 ## 9.3 System Interfaces
 
-The screenshots below are actual captures of the integrated browser application on 21 December 2026, using the real local backend and disposable test data. External OpenStreetMap tiles did not load, so the map background may appear grey while the application markers remain visible.
+The screenshots below are actual captures of the integrated browser application using the real local backend and disposable test data. Figures 9.1–9.4 and 9.7 were retaken with working OpenStreetMap tile access; Figures 9.5–9.6 retain the original login and registration evidence. Figure 9.2 explicitly shows the active On the way status during simulated flight. The retake used separate test requests and does not replace the original functional-test log.
 
 ![Figure 9.1 – SOS page with the Burns first-aid kit selected.](../screenshots/qa_sos.png)
 
-![Figure 9.2 – Tracking page during simulated flight.](../screenshots/qa_tracking.png)
+![Figure 9.2 – Tracking page during simulated flight with On the way active.](../screenshots/qa_tracking.png)
 
 ![Figure 9.3 – Delivered state after the simulation reaches the requested location.](../screenshots/qa_delivered.png)
 
@@ -52,4 +52,4 @@ The screenshots below are actual captures of the integrated browser application 
 6. Demonstrate optional account registration and login (Figures 9.5–9.6) and verify that an authenticated SOS is associated with the user.
 7. Create another request and cancel it during flight. Confirm the Cancelled state and verify that the drone becomes available again (Figure 9.7).
 
-Chapter 10 records the detailed test outcomes and remaining limitations. This shared chapter is ready for review by Dev 1 and Dev 4 before the final report is assembled.
+Chapter 10 records the detailed test outcomes and remaining limitations.
