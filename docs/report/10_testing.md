@@ -2,31 +2,52 @@
 
 ## 10.1 Testing Strategy
 
-SafeDrones was evaluated against the ten scenarios defined in Section 13 of the technical plan. Desktop browser functional testing was conducted with Chromium in mock mode after integrating the five Dev 4 components into the supplied SafeDrones-main snapshot. The frontend production build was run with `npm run build`. The mock test used controlled browser geolocation, temporary browser sessions, and simulated requests. A second browser run used the real API through a test-only override of the mock switch; the repository API file was not changed. The actual FastAPI backend was also executed against a newly seeded, disposable SQLite database, using HTTP requests via FastAPI TestClient. Mock results are not evidence that the real backend works. Customer representative acceptance and final team integration remain pending.
+SafeDrones was evaluated against the ten functional scenarios in Section 13 of the technical plan. The initial mock-mode checks on 19 December 2026 identified unavailable backend functions in the earlier snapshot; those results are historical, not evidence of successful integration.
 
-## 10.2 Test Scenarios and 10.3 Test Results
+On 21 December 2026, QA retested the supplied main snapshot (commit `1d0cbfcc75b4f820807665a12af93dffbf9dc0a4`) with the actual FastAPI application, React frontend, and a separate SQLite database seeded with five simulated drones. The frontend production build (`npm run build`) passed. Chromium browser automation exercised the interfaces, while direct HTTP requests checked server response codes and the database was queried to confirm user association. The browser geolocation was controlled for repeatability, and permission denial was simulated using a browser test override. No real emergency was submitted.
 
-| ID | Scenario | Expected | Actual (mock mode) | Actual (real backend) | Evidence |
-|---|---|---|---|---|---|
-| T1 | Allow geolocation, choose Burns and press SOS | Nearest drone assigned; tracking opens | PASS: SD-01 assigned, Burns selected, tracking opens | FAIL: POST requests returned 501 (expected 201) | 04_KitSelector.png; browser_results.txt; backend_results.txt |
-| T2 | Deny geolocation, choose a map point and press SOS | Selected coordinates are saved | PASS: simulated denial, map click and stored coordinates matched | BLOCKED: POST requests not implemented | browser_results.txt |
-| T3 | Send six requests before any drone is freed | Sixth returns 409, no available drones | PASS: five Assigned and sixth 409 in mock API | BLOCKED: POST requests not implemented | browser_results.txt |
-| T4 | Observe drone movement and ETA | Assigned → En route → Delivered; ETA decreases | PASS: drone position changed, ETA decreased and delivery completed | BLOCKED: request creation and simulation incomplete | T4_Tracking.png; browser_results.txt |
-| T5 | Cancel an En route request | Cancelled; drone becomes available | PASS: cancelled request and drone released | BLOCKED: PATCH cancel returned 501; no active real request could be created | 05_Cancellation.png; backend_results.txt |
-| T6 | View dashboard while requests are active | Request and busy drone visible; auto-refresh works | PASS: active requests and busy drones shown; new row appeared within a polling interval | PARTIAL: real dashboard displays all five available drones; GET requests 200 with empty list; active delivery not possible | 01_Dashboard.png; 06_Real_Dashboard.png; real_browser_results.txt; backend_results.txt |
-| T7 | Submit invalid coordinates using API | HTTP 400 with clear error | NOT RUN: mock does not implement server validation | FAIL: POST requests returned 501 rather than 400 | backend_results.txt |
-| T8 | Register, log in and send SOS | Request has user_id | PARTIAL: registration and login navigation work; mock token is stored; mock has no user_id persistence | FAIL: register returned HTTP 500; UI displayed error; cannot verify user association | 02_Login.png; 03_Register.png; browser_results.txt; backend_results.txt |
-| T9 | Submit incorrect password | HTTP 401 and visible error | NOT SUPPORTED: mock login accepts any credentials | FAIL: login returned HTTP 500 rather than 401; UI displayed error | backend_results.txt |
-| T10 | Open /track/9999 | Not-found message without a crash | PASS: Request not found displayed | FAIL: GET request returned 501 rather than 404 | browser_results.txt; backend_results.txt |
+The source snapshot contains `USE_MOCK = true` in `frontend/src/api.js`. QA set it to false in the isolated test copy only to exercise the real backend. This configuration change was not included in the Dev 4 deliverables. Acceptance testing should use the team-approved real API configuration and a properly seeded database.
 
-**Evaluation (19 December 2026).** The frontend production build passed. Seven of the ten scenario checks passed in mock mode; one was partially verified, one was not run in mock mode, and one behavior is unsupported by the mock. These results do not imply seven end-to-end integration passes. The actual backend health endpoint and seeded drone listing returned HTTP 200. Request creation, retrieval and cancellation are still unimplemented in the supplied snapshot; authentication endpoints returned HTTP 500. Therefore, final integrated acceptance remains blocked until Dev 2 and Dev 3 complete their implementation. Dev 4 should retest all ten scenarios with the real API after the team merges those changes and record updated evidence.
+## 10.2 Test Scenarios
 
-Map markers were rendered, but the base map tiles did not load in the test environment. The screenshots are real captures of the mock UI; the QA evidence archive contains the images and test logs. No genuine emergency request or physical flight was performed. A Leaflet zoom-transition error (reading _leaflet_pos) occurred during navigation to the dashboard, including after removing the dashboard fit-once animation. Functional checks still passed, but this requires further investigation with Dev 1 in the shared map/route lifecycle; no shared files were changed. The final browser log records the error. The real-API browser run displayed five available drones and correctly surfaced HTTP 500 for login and registration and HTTP 501 for SOS.
+**Table 10.1 – Functional test scenarios from the technical plan.**
 
-## Not tested
+| ID | Scenario | Expected result |
+|---|---|---|
+| T1 | Allow location, select Burns and press SOS | Request created, nearest drone assigned and tracking opened. |
+| T2 | Deny location, pick a map point and submit | Request saved with picked coordinates. |
+| T3 | Send six requests before any drone is freed | Five drones assigned; sixth request returns 409. |
+| T4 | Observe the tracking page | Drone moves, ETA decreases and timeline reaches Delivered. |
+| T5 | Cancel an En route request | Cancelled status and available drone. |
+| T6 | Monitor the dashboard during delivery | Active request and busy drone visible; automatic refresh. |
+| T7 | Submit invalid coordinates | HTTP 400 with a clear error. |
+| T8 | Register, log in and submit SOS | Request linked to the registered user. |
+| T9 | Enter an incorrect password | HTTP 401 and visible login error. |
+| T10 | Open a nonexistent tracking request | Not-found message without a page crash. |
 
-- Load or stress testing.
-- Real GPS accuracy or physical drone hardware; flight speed of 150 m/s is accelerated for the demo.
-- Weather conditions.
-- Security or penetration testing.
-- Mobile browsers and formal customer acceptance.
+## 10.3 Test Results
+
+**Table 10.2 – Real-backend functional test results, 21 December 2026.**
+
+| ID | Actual result | Result | Evidence |
+|---|---|---|---|
+| T1 | Browser POST returned 201, Burns was saved, SD-01 was assigned and tracking opened. | PASS | Figure 9.1; QA log |
+| T2 | Simulated browser denial, clicked map and submitted; HTTP 201 and persisted coordinates matched the selection. | PASS | QA log |
+| T3 | Five HTTP 201 responses with different drones followed by HTTP 409 and No available drones. | PASS | QA log |
+| T4 | Assigned → En route → Delivered; drone position changed, ETA decreased from 9 to 8 seconds and drone was released at delivery. | PASS | Figures 9.2–9.3; QA log |
+| T5 | Browser confirmation during En route; PATCH returned 200, status became Cancelled and the drone was available in the API. | PASS | Figure 9.7; QA log |
+| T6 | Open dashboard automatically displayed a new real request and a busy drone, then refreshed to Cancelled. | PASS | Figure 9.4; QA log |
+| T7 | Direct HTTP POST with latitude 99 returned 400 and Invalid coordinates. | PASS | QA log (direct API equivalent of the Swagger request) |
+| T8 | Register 201; login 200; authenticated SOS 201; saved request user_id matched the registered user. | PASS | Figures 9.5–9.6; QA log and database assertion |
+| T9 | Wrong password returned HTTP 401 and visible Wrong email or password message. | PASS | Figure 10.1; QA log |
+| T10 | GET /requests/9999 returned HTTP 404 and the tracking page displayed Request not found. | PASS | Figure 10.2; QA log |
+
+![Figure 10.1 – Login error displayed after an incorrect password.](../screenshots/qa_wrong_password.png)
+
+![Figure 10.2 – Tracking interface for a nonexistent request.](../screenshots/qa_not_found.png)
+
+All ten listed functional scenarios passed (10/10) in the local real-API run. The separate QA evidence archive contains the scenario output, structured results, screenshots, and browser error log. These functional passes do not imply flawless rendering or production readiness.
+
+**Observed limitations and follow-up.** OpenStreetMap base tiles failed to load in the restricted test environment, although the map markers and location selection worked. A browser error reading `_leaflet_pos` was recorded during the run; functional checks still passed. Dev 1 and Dev 4 should investigate the shared map lifecycle and verify tile loading on the demonstration network. The team should also enable the real API in its approved integration configuration and confirm acceptance before marking the whole project complete. The default mock setting in the supplied main snapshot remains unchanged.
+
+Load, stress, mobile-browser compatibility, security/penetration, weather, actual GPS accuracy, physical drone operation, and formal customer acceptance were outside this test run.
