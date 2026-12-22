@@ -77,6 +77,7 @@ export default function DroneMap({
     <MapContainer
       center={user ? [user.lat, user.lng] : ANKARA}
       zoom={12}
+      zoomAnimation={false}
       className={`map ${onPick ? "map-pickable" : ""}`}
       style={{ height }}
     >
