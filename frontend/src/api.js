@@ -3,7 +3,7 @@
 import axios from "axios";
 import * as mock from "./mock.js";
 
-export const USE_MOCK = true; // set to false when the backend endpoints work
+export const USE_MOCK = false; // real backend
 
 const http = axios.create({ baseURL: "http://localhost:8000/api" });
 
